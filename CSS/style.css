@@ -1,0 +1,344 @@
+/* Aturan ini menghilangkan margin bawaan browser */
+body {
+    margin: 0;
+    padding: 0;
+    padding-bottom: 70px;
+
+    /* 1. Kunci agar background mengisi penuh device */
+    height: 100%;
+    width: 100%;
+    /* Umumnya tidak perlu, tapi baik untuk memastikan */
+
+    /* 2. Properti Background */
+    background-image: url('gambar1.jpg');
+    /* Ganti dengan nama file gambar Anda */
+    background-repeat: no-repeat;
+    /* Mencegah gambar berulang/replikasi */
+
+    /* 3. Kunci agar gambar menutupi semua area */
+    background-size: cover;
+
+    /* 4. Memastikan gambar tetap di tengah saat di-zoom */
+    background-position: center center;
+}
+
+/* 2. Tata Letak Horizontal (Flexbox) */
+.nav {
+    display: flex;
+    list-style: none;
+    padding: 20px;
+    margin: 0;
+    /* Hapus margin default */
+    justify-content: center;
+    /* Opsional: Pusatkan daftar di tengah */
+}
+
+/* 3. Efek Blur pada Setiap List Item */
+.nav li {
+    /* Jarak antar item */
+    margin: 0 10px;
+    padding: 10px 20px;
+
+    /* Background dengan sedikit transparansi agar blur terlihat */
+    background-color: rgba(255, 255, 255, 0.2);
+    /* Warna putih 20% transparan */
+
+    /* Tambahkan batas yang sedikit membulat */
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    /* Garis tepi yang transparan */
+
+    /* KUNCI UTAMA: Menerapkan Efek Blur */
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    /* Dukungan untuk browser berbasis WebKit (Chrome, Safari) */
+
+    /* Styling Teks */
+    color: white;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px black;
+    /* Agar teks lebih mudah dibaca di atas blur */
+    cursor: pointer;
+}
+
+/* container */
+/* Gaya untuk Kontainer Blur Baru */
+.container {
+
+    /* ======================================= */
+    /* KUNCI: Membuat Layout 2 Kolom dengan Flexbox */
+    /* ======================================= */
+    display: flex;
+    /* Mengatur jarak antara elemen children (h1 dan img) */
+    justify-content: space-between;
+    /* Mengatur agar item sejajar di bagian atas (atau tengah) */
+    align-items: flex-start;
+    width: 60%;
+    /* Tentukan lebar kontainer */
+    margin: 0 auto;
+    /* Pusatkan kontainer horizontal */
+    padding: 30px;
+
+    /* ---------------------------------------------------- */
+    /* PROPERTI BLUR YANG SAMA DENGAN LIST ITEM */
+    /* ---------------------------------------------------- */
+
+    /* 1. Background Transparan */
+    background-color: rgba(255, 255, 255, 0.2);
+
+    /* 2. Aplikasikan Efek Blur */
+    backdrop-filter: blur(8px);
+    /* Sedikit lebih kabur */
+    -webkit-backdrop-filter: blur(8px);
+
+    /* Styling Tambahan */
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    /* Bayangan untuk menonjolkan */
+}
+
+/* Mengatur Gaya untuk Gambar Profil */
+.gambar-profil {
+    /* Opsional: Tentukan lebar gambar agar tidak terlalu besar */
+    width: 30%;
+    /* Membuat gambar responsif (untuk menghindari gambar pecah/meluber) */
+    max-width: 100%;
+    height: auto;
+
+    /* Tambahkan margin agar ada jarak dari teks About */
+    margin-left: 20px;
+}
+
+/* Mengatur Gaya untuk Konten "About" */
+.container h1 {
+    /* Beri lebar agar 'About' mengisi sisa ruang */
+    width: 65%;
+    border-bottom: 1px solid white;
+}
+
+/* profil */
+.profil {
+    /* 1. Mengatur Ukuran Ideal (Kunci) */
+    width: 150px;
+    /* Tentukan lebar yang sama untuk tinggi */
+    height: 150px;
+    /* Tentukan tinggi yang sama untuk lebar */
+
+    /* 2. Mengubah Bentuk menjadi Lingkaran (Kunci) */
+    border-radius: 50%;
+
+    /* 3. Memastikan Gambar Tidak Terdistorsi (Penting) */
+    /* Jika rasio asli gambar tidak 1:1, object-fit akan memotongnya agar tetap bundar */
+    object-fit: cover;
+
+    /* 4. Agar gambar terlihat menonjol (Opsional) */
+    border: 4px solid white;
+    /* Garis tepi putih */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    /* Bayangan */
+}
+
+/* Ganti .elemen-blur dengan class atau id dari elemen yang ingin Anda berikan efek blur */
+.container-2 {
+    margin: 40px;
+
+    /* 1. Kunci Utama: Terapkan Filter Blur */
+    backdrop-filter: blur(8px);
+
+    /* 2. Kompatibilitas Browser (Penting untuk Chrome/Safari lama) */
+    -webkit-backdrop-filter: blur(8px);
+
+    /* 3. Kunci agar Blur Terlihat: Tambahkan Background Transparan */
+    /* Warna putih dengan opasitas (alpha) 20%. Anda bisa ganti warna dan opasitas. */
+    background-color: rgba(255, 255, 255, 0.2);
+
+    /* 4. Gaya Tambahan (Opsional) */
+    border-radius: 10px;
+    /* Sudut membulat */
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    /* Garis tepi semi-transparan */
+    padding: 20px;
+}
+
+.container-2 h1 {
+    color: white;
+    border-bottom: 1px solid white;
+}
+
+/* bagian contact */
+.container-3 {
+    margin-bottom: 40px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+/* style.css (Tambahkan kode ini) */
+
+/* 1. Atur Warna Teks Putih untuk area kontak */
+.contact {
+    /* Pastikan warna teks dalam blok kontak menjadi putih */
+    color: white;
+    padding: 20px;
+    /* Anda mungkin juga ingin menyetel background-color di sini */
+}
+
+/* 2. Styling List Kontak (Horizontal) */
+.contact ul {
+    list-style: none;
+    /* Hilangkan bullet point */
+    padding: 0;
+    display: flex;
+    /* Aktifkan Flexbox untuk menyusun item horizontal */
+    justify-content: center;
+    /* Opsional: Tengah-kan list secara horizontal */
+    gap: 20px;
+    /* Memberi jarak antar item list */
+}
+
+/* 3. Styling Item List Kontak */
+.contact ul li {
+    /* Jika list menggunakan tag <li>, pastikan tampilannya rapi */
+    margin: 0;
+    padding: 5px 10px;
+}
+
+/* 4. Styling Tautan di dalam Kontak (misalnya email) */
+.contact a {
+    color: white;
+    /* Pastikan tautan tetap putih */
+    text-decoration: none;
+}
+
+/* Styling yang sudah ada untuk list kontak (agar tetap horizontal) */
+.contact-info {
+    list-style: none; 
+    padding: 0;
+    margin: 10px 0;
+    display: flex; /* Memastikan ini tetap horizontal */
+    justify-content: center; /* Meratakan ke tengah */
+    gap: 30px; 
+}
+
+/* Modifikasi Kunci untuk Ikon Media Sosial */
+.social-icons {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0; /* Tambahkan margin atas & bawah untuk jarak */
+    
+    /* 1. Mendorong ke Baris Baru & Mengambil Lebar Penuh */
+    display: flex; /* Ganti dari 'inline-flex' atau 'inline' menjadi 'flex' */
+    
+    /* 2. Meratakan ke Tengah */
+    justify-content: center; /* Ini akan meratakan semua item <li> di dalamnya ke tengah */
+    
+    gap: 20px; /* Jarak antar ikon */
+}
+
+/* Pastikan elemen <li> di dalamnya juga disetel agar ikonnya rapi */
+.social-icons li a {
+    color: white; /* Warna ikon putih */
+    font-size: 24px;
+}
+
+.social-icons a:hover {
+    color: #3b9e0c;
+    /* Ganti warna saat di-hover (contoh: warna hijau UMKM) */
+}
+
+/* bagian card */
+.grid-container {
+    /* Mengatur lebar maksimum dan pemusatan */
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 20px;
+
+    /* KUNCI: MENGAKTIFKAN CSS GRID */
+    display: grid;
+
+    /* Membuat 4 kolom dengan lebar yang sama (1fr) */
+    grid-template-columns: repeat(4, 1fr);
+
+    /* Memberi jarak antar kolom dan baris */
+    gap: 20px;
+}
+
+/* --- Gaya Card --- */
+.card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    /* Memastikan tinggi card sama (penting untuk layout grid) */
+    min-height: 150px;
+}
+
+.card h3 {
+    color: #333;
+    margin-top: 0;
+}
+
+/* =================================================== */
+/* KUNCI RESPONSIVITAS DENGAN MEDIA QUERIES */
+/* =================================================== */
+
+/* Jika lebar layar kurang dari 992px (misalnya Tablet) */
+@media (max-width: 992px) {
+    .grid-container {
+        /* Mengubah tata letak menjadi 2 kolom */
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Jika lebar layar kurang dari 600px (misalnya Ponsel) */
+@media (max-width: 600px) {
+    .grid-container {
+        /* Mengubah tata letak menjadi 1 kolom penuh */
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Styling dasar untuk footer */
+#main-footer {
+    position: fixed;
+    /* Agar footer selalu di bawah viewport */
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 5px 0;
+    text-align: center;
+    color: #fff;
+    /* Warna teks putih */
+    z-index: 100;
+    /* Pastikan footer berada di atas elemen lain */
+
+    /* PENTING: Latar belakang semi-transparan */
+    background-color: rgba(255, 255, 255, 0.15);
+    /* Putih dengan opasitas 15% */
+
+    /* EFEK BLUR */
+    backdrop-filter: blur(10px);
+    /* Atur tingkat blur */
+    -webkit-backdrop-filter: blur(10px);
+    /* Dukungan untuk browser berbasis Webkit (Safari) */
+
+    /* Opsional: Efek visual tambahan */
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.footer-content {
+    /* Atur tata letak atau padding internal jika diperlukan */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Gaya untuk mencontoh desain kartu Anda */
+.container-2 {
+    /* ... (CSS yang sudah ada untuk tata letak kartu Anda) ... */
+    margin-bottom: 70px;
+    /* Pastikan ada ruang di atas footer */
+}
